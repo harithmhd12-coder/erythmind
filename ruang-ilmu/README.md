@@ -36,6 +36,8 @@ Laras bahasa mengikut `GAYA.md`. Ujian `tests/ruang-ilmu-laras.cjs` menolak pola
 
 Kuliah 7, **Membangun Sebaik-baik Tamadun**, memuatkan terjemahan kajian Ali Abd al-Wahid Wafi tentang Kota Utama, termasuk lima petikan al-Farabi, ulasan Wafi dan nota kaki istilah falsafah. Laluan terus ialah `#e.membangun-sebaik-baik-tamadun`.
 
+Siri **Bisnes** menggunakan laluan `#s.bisnes`. Bacaan pertama, *Company of One* oleh Paul Jarvis, menggunakan `#e.company-of-one`.
+
 Ujian asap (dari root repo, sambil menghidangkan repo pada port 8000): `node tests/ruang-ilmu-smoke.cjs`. `TEST_ORIGIN=https://harithmhd12-coder.github.io/erythmind` menguji laman sebenar.
 
 Di GitHub Pages (repo ini dihidangkan dari `main`, folder root), app ini berada di `https://harithmhd12-coder.github.io/erythmind/ruang-ilmu/`.

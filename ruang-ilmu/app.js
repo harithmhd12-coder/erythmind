@@ -455,7 +455,7 @@ const NAV_ATAS = { siri: 'siri', s: 'siri', baca: 'baca', a: 'baca', lihat: 'lih
 
 const V = {};
 
-const JENIS_SIRI = { 'soal-jawab': 'Soal-jawab', kuliah: 'Kuliah', 'senarai-semak': 'Senarai semak', karusel: 'Karusel' };
+const JENIS_SIRI = { 'soal-jawab': 'Soal-jawab', kuliah: 'Kuliah', bacaan: 'Bacaan', 'senarai-semak': 'Senarai semak', karusel: 'Karusel' };
 V.utama = () => {
   const h = ilmuHariIni(); const m = minit(h);
   const sambung = Object.entries(S.akses).sort((x, y) => y[1] - x[1]).map(([s]) => cari(s)).filter(a => a && !selesai(a.slug)).slice(0, 3);
@@ -493,7 +493,7 @@ V.utama = () => {
     <section class="stat-bulat" aria-label="Ruang Ilmu dalam angka">
       <div><b>${KANDUNGAN.length}</b><span>bahan</span></div>
       <div><b>${siriAda.length}</b><span>siri</span></div>
-      <div><b>${EP.length}</b><span>episod &amp; kuliah</span></div>
+      <div><b>${EP.length}</b><span>episod, kuliah &amp; bacaan</span></div>
     </section>
 
     <section class="tonggak" aria-labelledby="tonggakTajuk">
@@ -1041,7 +1041,7 @@ function labelSiri(s) {
   if (s.jenis === 'akan-datang') return 'Akan datang';
   if (s.jenis === 'senarai-semak') return `Senarai semak · ${itemSemak(s.slug).length} soalan muhasabah`;
   if (s.jenis === 'karusel') return `Karusel · ${(KARUSEL[s.slug]?.slaid || []).length} slaid`;
-  if (s.jenis === 'kuliah') return `${s.episod.length} kuliah`;
+  if (s.jenis === 'kuliah' || s.jenis === 'bacaan') return `${s.episod.length} ${unitSiri(s.slug)[0].toLowerCase()}`;
   const tarikhan = s.episod.map(x => EP.find(e => e.slug === x)?.tarikh).filter(Boolean).sort();
   const bulan = d => BULAN[new Date(d).getMonth()];
   const julat = tarikhan.length ? (bulan(tarikhan[0]) === bulan(tarikhan.at(-1)) ? `${bulan(tarikhan[0])} ${tarikhan[0].slice(0, 4)}` : `${bulan(tarikhan[0])}–${bulan(tarikhan.at(-1))} ${tarikhan.at(-1).slice(0, 4)}`) : '';
@@ -1052,7 +1052,7 @@ const kadSiri = s => {
   const k = kemajuanSiri(s);
   return `<a class="siri-kad" href="#s.${s.slug}" data-jenis="${s.jenis}"><div class="kulit-siri"><span class="eyebrow">${esc(labelSiri(s))}</span><h3>${esc(s.nama)}</h3></div><div class="isi-siri"><p>${esc(s.ringkas)}</p><div class="bar" role="progressbar" aria-label="Kemajuan siri" aria-valuenow="${k.peratus}" aria-valuemin="0" aria-valuemax="100"><i style="width:${k.peratus}%"></i></div><span class="meta"><span>${k.siap}/${k.jumlah} selesai</span></span></div></a>`;
 };
-V.siri = () => `<div class="bekas"><header class="halaman-kepala"><span class="eyebrow">Siri ilmu</span><h1>Siri</h1><p class="lede">Himpunan soal-jawab, kuliah dan karusel. Ikut satu siri dari mula hingga habis.</p></header>
+V.siri = () => `<div class="bekas"><header class="halaman-kepala"><span class="eyebrow">Siri ilmu</span><h1>Siri</h1><p class="lede">Himpunan bacaan, soal-jawab, kuliah dan karusel.</p></header>
   <section class="seksyen" style="border-top:0;padding-top:0"><div class="grid-siri">${SIRI.map(kadSiri).join('')}</div></section></div>`;
 V.s = slug => {
   const s = Object.hasOwn(SIRI_OF, slug) && SIRI_OF[slug]; if (!s || s.jenis === 'akan-datang') return V.tiada();
