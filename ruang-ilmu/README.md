@@ -36,7 +36,7 @@ Laras bahasa mengikut `GAYA.md`. Ujian `tests/ruang-ilmu-laras.cjs` menolak pola
 
 Kuliah 7, **Membangun Sebaik-baik Tamadun**, memuatkan terjemahan kajian Ali Abd al-Wahid Wafi tentang Kota Utama, termasuk lima petikan al-Farabi, ulasan Wafi dan nota kaki istilah falsafah. Laluan terus ialah `#e.membangun-sebaik-baik-tamadun`.
 
-Siri **Bisnes** menggunakan laluan `#s.bisnes`. Bacaan pertama, *Company of One* oleh Paul Jarvis, menggunakan `#e.company-of-one`.
+Siri **Bisnes** menggunakan laluan `#s.bisnes`. Bacaan pertama, *Company of One* oleh Paul Jarvis, menggunakan `#e.company-of-one`. Edisi bahasa Melayu merangkumi kesemua 13 bab, nota rujukan, indeks naskhah asal dan nota kaki istilah perniagaan. Penanda PDF merujuk kepada halaman fail sumber. Nombor dalam indeks dan nota rujukan merujuk kepada halaman edisi asal.
 
 Ujian asap (dari root repo, sambil menghidangkan repo pada port 8000): `node tests/ruang-ilmu-smoke.cjs`. `TEST_ORIGIN=https://harithmhd12-coder.github.io/erythmind` menguji laman sebenar.
 

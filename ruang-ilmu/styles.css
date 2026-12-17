@@ -376,6 +376,7 @@ a:hover .botol img, .produk-kad:hover .botol img { transform: rotate(-4deg) tran
 .sisi { display: none; }
 @media (min-width: 1100px) { .sisi { display: block; } .sisi > div { position: sticky; top: 100px; display: grid; gap: 14px; } }
 .isi-kandungan { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .88rem; border-left: 1px solid var(--garis); }
+.episod-qa .isi-kandungan { max-block-size: calc(100dvh - 150px); overflow-y: auto; }
 .isi-kandungan a { text-decoration: none; color: var(--kelabu); display: block; padding-left: 14px; margin-left: -1px; border-left: 2px solid transparent; }
 .isi-kandungan a.aktif { color: var(--dakwat); border-left-color: var(--merah); }
 .kotak { border: 1px solid var(--garis); padding: 24px; display: grid; gap: 14px; max-width: var(--lajur); background: var(--kertas); }
@@ -719,6 +720,8 @@ a.siri-kad:hover { border-color: var(--merah); }
 @media (min-width: 1100px) { .isi-buku { display: none; } }
 .prosa-buku .soal { scroll-margin-top: 90px; }
 .prosa-buku .huraian { white-space: pre-line; overflow-wrap: anywhere; }
+.prosa-buku .entri-indeks { margin-block: 0; }
+.prosa-buku .entri-indeks-anak { padding-inline-start: 1.25rem; }
 .halaman-buku { justify-self: start; margin-block-start: 8px; }
 
 .istilah-ekonomi { color: var(--dakwat); background: transparent; font-weight: 700; text-decoration: underline; text-decoration-color: var(--merah); text-decoration-thickness: 2px; text-underline-offset: 3px; }

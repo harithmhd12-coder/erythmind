@@ -1070,6 +1070,7 @@ const blokEpisod = b => {
   if (b.j === 'penanda') return `<span class="kecil-nota halaman-buku">${esc(b.t)}</span>`;
   if (b.j === 'subtajuk') return `<h3>${esc(b.t)}</h3>`;
   if (b.j === 'halaman') return `<a class="pautan kecil-nota halaman-buku" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(b.t)} · buka imbasan asal">${esc(b.t)} ↗</a>`;
+  if (b.j === 'indeks') return `<p class="huraian entri-indeks${b.anak ? ' entri-indeks-anak' : ''}">${esc(b.t)}</p>`;
   if (b.j === 'teks') return `<p class="huraian">${esc(b.t)}</p>`;
   const label = b.j === 'hadis' ? '<span class="eyebrow">Hadis</span>' : b.j === 'petikan' ? '<span class="eyebrow">Petikan kitab</span>' : '';
   const ruj = b.ruj ? `<span class="ruj">${esc(b.ruj)}</span>` : `<span class="cip tiada-ruj">Rujukan belum dinyatakan</span>`;
@@ -1146,7 +1147,7 @@ function paparanEpisod(a) {
       <p class="kecil-nota">Terjumpa kesilapan? <button class="pautan" data-act="lapor" data-slug="${a.slug}">Laporkan kesilapan</button>.</p></section>
     <nav class="navep" aria-label="${unit} lain">${sebelum ? `<a class="pautan" href="#e.${sebelum.slug}">← ${esc(sebelum.tajuk)}</a>` : '<span></span>'}${lepas ? `<a class="pautan" href="#e.${lepas.slug}">${esc(lepas.tajuk)} →</a>` : `<a class="pautan" href="#s.${s.slug}">Kembali ke siri</a>`}</nav>
   </div>
-  <aside class="sisi" aria-label="Isi ${unitKecil}"><div><span class="eyebrow">${unit === 'Episod' ? 'Soalan' : 'Isi kuliah'}</span><ol class="isi-kandungan">${e.soalan.map((q, n) => `<li><a href="#e.${a.slug}" data-act="bab" data-bab="${n}">${esc(q.s.length > 70 ? q.s.slice(0, 67) + '…' : q.s)}</a></li>`).join('')}</ol></div></aside>
+  <aside class="sisi" aria-label="Isi ${unitKecil}"><div><span class="eyebrow">${unit === 'Episod' ? 'Soalan' : `Isi ${unitKecil}`}</span><ol class="isi-kandungan">${e.soalan.map((q, n) => `<li><a href="#e.${a.slug}" data-act="bab" data-bab="${n}">${esc(q.s.length > 70 ? q.s.slice(0, 67) + '…' : q.s)}</a></li>`).join('')}</ol></div></aside>
   </article></div>`;
 }
 function paparanSemak(s) {
