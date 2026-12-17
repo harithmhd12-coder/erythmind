@@ -28,7 +28,32 @@ const tiadaLimpahanUntuk = async (page, h) => assert.equal(await page.evaluate((
 
     // Siri: indeks
     await buka('siri');
-    assert.equal(await page.locator('.siri-kad').count(), 6, 'Enam kad siri');
+    assert.equal(await page.locator('.siri-kad').count(), 7, 'Tujuh kad siri');
+    await page.getByRole('link', { name: /Bisnes/ }).click();
+    await page.getByRole('heading', { name: 'Bisnes', level: 1, exact: true }).waitFor();
+    await page.getByRole('link', { name: 'Company of One', exact: true }).click();
+    await page.getByRole('heading', { name: 'Company of One', level: 1, exact: true }).waitFor();
+    assert.match(await page.locator('.artikel-kepala').innerText(), /Bacaan 1 daripada 1/i);
+    assert.equal(await page.locator('#prosa .soalan-ep').count(), 26, 'Semua bahagian Company of One dipaparkan');
+    assert.deepEqual(await page.locator('#prosa .halaman-buku').allTextContents(),
+      Array.from({ length: 209 }, (_, i) => `PDF ${i + 1}`), 'Semua halaman PDF tersedia mengikut turutan');
+    await page.getByRole('heading', { name: /^13\. Pengalaman saya memulakan/ }).waitFor();
+    await page.getByRole('heading', { name: 'Nota rujukan', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Indeks naskhah asal', exact: true }).waitFor();
+    assert.ok(await page.locator('#prosa .entri-indeks-anak').count() > 0, 'Subentri indeks ditandakan');
+    const notaPerniagaan = page.getByRole('button', { name: /^Nota kaki \d+: perniagaan kekal kecil$/i }).first();
+    await notaPerniagaan.click();
+    assert.match(await page.locator(':focus').innerText(), /mengekalkan skala/);
+    const indeksCompany = page.getByRole('heading', { name: 'Indeks naskhah asal', exact: true });
+    const kandunganCompany = page.locator(nama === 'tel' ? '.isi-buku' : '.isi-kandungan');
+    if (nama === 'tel') await kandunganCompany.locator('summary').click();
+    await kandunganCompany.getByRole('link', { name: 'Indeks naskhah asal', exact: true }).click();
+    await page.waitForFunction(id => {
+      const rect = document.getElementById(id).getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+    }, await indeksCompany.getAttribute('id'));
+    await tiadaLimpahan('company-of-one');
+    await buka('siri');
     assert.match(await page.locator('.kosong-siri').innerText(), /Akan datang[\s\S]*Sip n Speak/i);
     assert.equal(await page.locator('.kosong-siri a, a.kosong-siri').count(), 0, 'Sip n Speak tidak boleh dibuka');
     assert.equal(await page.locator('[data-nav="siri"][aria-current="page"]').count(), 1);
@@ -531,9 +556,15 @@ const tiadaLimpahanUntuk = async (page, h) => assert.equal(await page.evaluate((
       const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, gagal) => setTimeout(() => gagal(new Error('service worker tidak aktif')), 10000))]);
       const nama = (await caches.keys()).find(k => k.startsWith('ruang-ilmu-'));
       const c = await caches.open(nama);
-      return { nama, siri: !!(await c.match('./siri.js')), alatas: !!(await c.match('./alatas.js')), tekno: !!(await c.match('./teknofeudalisme.js')), farabi: !!(await c.match('./al-farabi.js')), aktif: !!reg.active };
+      return { nama, siri: !!(await c.match('./siri.js')), alatas: !!(await c.match('./alatas.js')), tekno: !!(await c.match('./teknofeudalisme.js')), farabi: !!(await c.match('./al-farabi.js')), bisnes: !!(await c.match('./company-of-one.js')), aktif: !!reg.active };
     });
-    assert.ok(cache.aktif && cache.siri && cache.alatas && cache.tekno && cache.farabi, `Service worker menyimpan kandungan siri untuk luar talian (${cache.nama})`);
+    assert.ok(cache.aktif && cache.siri && cache.alatas && cache.tekno && cache.farabi && cache.bisnes, `Service worker menyimpan kandungan siri untuk luar talian (${cache.nama})`);
+    await ctx.setOffline(true);
+    await page.goto(origin + '#e.company-of-one');
+    await page.reload();
+    await page.getByRole('heading', { name: 'Company of One', exact: true, level: 1 }).waitFor();
+    await page.getByRole('heading', { name: 'Indeks naskhah asal', exact: true }).waitFor();
+    assert.equal(await page.locator('#prosa .halaman-buku').count(), 209, 'Terjemahan penuh boleh dibaca luar talian');
     assert.deepEqual(errors, [], 'Tiada ralat konsol (gelap)');
     await ctx.close();
   }

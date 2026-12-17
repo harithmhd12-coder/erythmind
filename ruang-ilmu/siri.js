@@ -3,7 +3,7 @@
    lajur media dan pautan Drive dibuang mengikut keputusan pemilik.
 
    SIRI[]    { slug, nama, jenis, ringkas, kategori, episod: [slug] }
-             jenis = soal-jawab | senarai-semak | karusel | kuliah | akan-datang
+             jenis = soal-jawab | senarai-semak | karusel | kuliah | bacaan | akan-datang
    EPISOD[]  Episod bertarikh hadapan disembunyikan sehingga tarikhnya tiba.
              { slug, siri, no, tajuk, tarikh, julat, tag,
                soalan: [{ s, blok: [ {j:'teks', t} | {j:'ayat', ar, maksud, ruj} | {j:'hadis', ar, maksud, ruj} | {j:'petikan', ar, maksud, ruj} ] }] }
@@ -26,6 +26,8 @@ const SIRI = [
     ringkas: 'Lima berhala kaum Nuh a.s.: bagaimana penghormatan kepada orang soleh bertukar menjadi sembahan.', episod: [] },
   { slug: 'kuliah-pemikiran', nama: 'Kuliah Pemikiran', jenis: 'kuliah', kategori: 'psikologi', unit: ['Kuliah', 'bahagian'],
     ringkas: "Sebelas sebab mata hati tersasar menurut al-Maydani (Basa'ir li al-Muslim al-Mu'asir, Fasal 4) dalam tiga kuliah, kuliah tentang kapitalisme kolonial dan bacaan Mitos Peribumi Malas karya Syed Hussein Alatas.", episod: [] },
+  { slug: 'bisnes', nama: 'Bisnes', jenis: 'bacaan', kategori: 'kehidupan', unit: ['Bacaan', 'bahagian'],
+    ringkas: 'Bacaan tentang membina, mengurus dan memajukan perniagaan.', episod: [] },
   { slug: 'sip-n-speak', nama: 'Sip n Speak', jenis: 'akan-datang', kategori: 'kehidupan',
     ringkas: 'Bual santai bersama kopi. Episod pertama sedang disediakan.', episod: [] }
 ];
@@ -618,7 +620,7 @@ EPISOD.push({
   "soalan": BACAAN_ALATAS
 });
 
-EPISOD.push(BACAAN_TEKNOFEUDALISME, BACAAN_AL_FARABI);
+EPISOD.push(BACAAN_TEKNOFEUDALISME, BACAAN_AL_FARABI, BACAAN_COMPANY_OF_ONE);
 
 /* Kenali Munafik: senarai semak muhasabah, disusun daripada analisis pemilik atas kitab
    Zahirat al-Nifaq wa Khaba'ith al-Munafiqin fi al-Tarikh (al-Maydani). "hlm." = halaman PDF kitab.
